@@ -1,0 +1,37 @@
+:root { --bg:#0b1220; --panel:#121b2e; --line:#22304d; --text:#e6edf7; --muted:#8fa0bd; --blue:#4aa8ff; --teal:#2dd4bf; --red:#ff5d6c; --amber:#f5b942; --green:#3ddc84; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+.app { max-width:1500px; margin:0 auto; padding:18px; }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
+h1 { margin:0; font-size:22px; } h2 { margin:14px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } @media (max-width:1100px){ .grid{grid-template-columns:1fr;} }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; }
+.card h2 { margin-top:0; }
+.truck.BROKEN_DOWN { border-color:var(--red); } .truck.DEGRADED { border-color:var(--amber); }
+.muted { color:var(--muted); } .small { font-size:12px; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+.between { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.chip { display:inline-block; padding:1px 8px; border-radius:99px; font-size:11px; border:1px solid var(--line); margin:0 4px; }
+.chip.FROZEN { color:var(--blue); border-color:var(--blue); } .chip.CHILLED { color:var(--teal); border-color:var(--teal); } .chip.med { color:var(--red); border-color:var(--red); }
+.chip.st-ACTIVE { color:var(--green); border-color:var(--green); } .chip.st-DEGRADED { color:var(--amber); border-color:var(--amber); } .chip.st-BROKEN_DOWN { color:var(--red); border-color:var(--red); }
+.zone { margin-top:8px; } .bar { height:8px; background:#0a1020; border-radius:6px; overflow:hidden; margin-top:3px; }
+.fill { height:100%; transition:width .3s; } .fill.FROZEN { background:var(--blue); } .fill.CHILLED { background:var(--teal); } .fill.off { background:var(--red); }
+.bad-text { color:var(--red); }
+.btns { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+button { background:var(--blue); color:#04101f; border:0; border-radius:7px; padding:6px 11px; font-weight:600; cursor:pointer; } button:disabled { opacity:.5; cursor:wait; }
+button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); } button.warn { background:var(--amber); }
+.badges { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.badge { padding:3px 10px; border-radius:99px; font-size:12px; font-weight:600; } .badge.good { background:#12351f; color:var(--green); } .badge.bad { background:#431820; color:var(--red); }
+.form { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .form label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--muted); } .form label.inline { flex-direction:row; align-items:center; grid-column:span 2; }
+input, select { background:#0a1020; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px; }
+.list .row { padding:6px 0; border-bottom:1px solid var(--line); }
+.plan { border:1px dashed var(--line); border-radius:8px; padding:8px; margin-top:8px; } .plan.EXECUTED { border-color:var(--green); } .plan.SUPERSEDED, .plan.STALE { opacity:.55; }
+.plan ul { margin:6px 0 0; padding-left:18px; }
+.logbox { margin-top:16px; } details { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; margin-bottom:6px; } pre { overflow:auto; max-height:320px; font-size:12px; }
+
+/* Rescue-plans column stays in view while the fleet / bookings columns scroll */
+.col.sticky { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 6px; scrollbar-width: thin; }
+.col.sticky > h2:first-child { position: sticky; top: 0; background: var(--bg); z-index: 2; margin: 0; padding: 8px 0; }
+@media (max-width: 1100px) { .col.sticky { position: static; max-height: none; overflow: visible; } }
+.incident.RESCUED { border-color: var(--green); }
+details.history { margin-top: 8px; background: transparent; border: 0; padding: 0; }
+details.history summary { cursor: pointer; }
